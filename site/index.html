@@ -6,6 +6,8 @@ select{font:inherit;padding:8px;border:1px solid #9cad9e;border-radius:6px;backg
 #login{display:grid;align-items:stretch;gap:16px;width:100%}
 #login label{width:100%}
 #login input{width:100%;min-height:48px}
+#passwordChange{display:grid;gap:12px}
+#passwordChange input{width:100%;min-height:48px}
 #submit{width:100%;min-height:64px;font-size:20px;margin-top:4px}
 #auth>p #backHome{display:block;width:100%;min-height:48px;font-size:16px}
 .homeIntro{font-size:17px;line-height:1.7;margin:0 0 22px}
@@ -18,7 +20,8 @@ select{font:inherit;padding:8px;border:1px solid #9cad9e;border-radius:6px;backg
 <main><section class="hero"><div><span class="meta">화 / 목 · 18:20–21:00</span><h1>탁구 활동 예약</h1><p id="clock">시간표를 확인하고 있어요.</p></div><div class="court" aria-hidden="true"></div></section>
 <section class="panel" id="demo" hidden><b>체험용 시간표</b><p class="muted">이 화면의 예약은 연습용입니다. 다른 회원에게 공유되지 않으며 새로 열면 초기화됩니다.</p><button class="quiet" id="role">관리자로 체험</button></section>
 <section class="panel" id="home"><p class="homeIntro">테라스 탁구 동호회 특별활동 시간표를 신청하는 곳입니다. 매주 화요일과 목요일, 한 달 동안 같은 시간에 참여합니다. 회원가입 후 관리자 승인을 받으면 예약할 수 있습니다.</p><div class="homeActions"><a href="#signup">회원가입</a><a href="#login">로그인</a></div></section>
-<section class="panel" id="auth" hidden><h2 id="authTitle">회원 로그인</h2><form id="login"><label id="nameLabel" hidden>가입 후 관리자 승인을 받으면 예약할 수 있어요.<br>회원 시간표에 표시할 이름<input id="nick" maxlength="30" autocomplete="nickname"></label><label id="dongLabel" hidden>사는 동<input id="dong" inputmode="numeric" placeholder="예: 101동" maxlength="5" pattern="[0-9]{1,4}동" title="예: 101동"></label><label id="hoLabel" hidden>사는 호수<input id="ho" inputmode="numeric" placeholder="예: 1203호" maxlength="5" pattern="[0-9]{1,4}호" title="예: 1203호"></label><label>아이디 · 010 뒤 8자리<input type="text" id="phone" required inputmode="numeric" autocomplete="username" pattern="[0-9]{8}" maxlength="8" placeholder="12345678" title="010 뒤의 숫자 8자리를 입력해 주세요."></label><label>비밀번호<input type="password" id="pw" minlength="6" required autocomplete="current-password"></label><button class="primary" id="submit">로그인</button></form><p><button class="quiet" id="backHome" type="button">처음 화면으로</button></p></section>
+<section class="panel" id="auth" hidden><h2 id="authTitle">회원 로그인</h2><form id="login"><label id="nameLabel" hidden>가입 후 관리자 승인을 받으면 예약할 수 있어요.<br>회원 시간표에 표시할 이름<input id="nick" maxlength="30" autocomplete="nickname"></label><label id="dongLabel" hidden>사는 동<input id="dong" inputmode="numeric" placeholder="예: 101동" maxlength="5" pattern="[0-9]{1,4}동" title="예: 101동"></label><label id="hoLabel" hidden>사는 호수<input id="ho" inputmode="numeric" placeholder="예: 1203호" maxlength="5" pattern="[0-9]{1,4}호" title="예: 1203호"></label><label>아이디 · 010 뒤 8자리<input type="text" id="phone" required inputmode="numeric" autocomplete="username" pattern="[0-9]{8}" maxlength="8" placeholder="12345678" title="010 뒤의 숫자 8자리를 입력해 주세요."></label><label>비밀번호<input type="password" id="pw" minlength="6" required autocomplete="current-password"></label><button class="primary" id="submit">로그인</button></form><p id="forgotNote" class="muted">비밀번호를 잊으셨나요? 관리자에게 연락해 본인 확인 후 임시 비밀번호를 받으세요.</p><p><button class="quiet" id="backHome" type="button">처음 화면으로</button></p></section>
+<section class="panel" id="passwordPanel" hidden><h2>비밀번호 변경</h2><p class="muted">임시 비밀번호로 로그인했다면 바로 새 비밀번호로 변경해 주세요. 6자 이상 입력하세요.</p><form id="passwordChange"><label>새 비밀번호<input type="password" id="newPw" minlength="6" required autocomplete="new-password"></label><label>새 비밀번호 확인<input type="password" id="confirmPw" minlength="6" required autocomplete="new-password"></label><button class="primary">비밀번호 변경</button></form></section>
 <section class="panel" id="approvals" hidden><h2>가입 승인</h2><p>동호회 명단에서 이름, 동·호수와 전화번호를 확인한 뒤 승인해 주세요.</p><div id="applicants"></div><details open><summary>가입한 회원 목록</summary><div id="members"></div></details></section>
 <section class="panel" id="settings" hidden><h2>관리자 · 월간 접수 설정</h2><p>새 달을 등록하면 빈자리 16타임이 생깁니다. 회원은 지정한 날 오전 11시부터 신청할 수 있어요.</p><form id="setup"><label>활동 연월<input id="targetMonth" type="month" required></label><label>접수 개시일<input id="opening" type="date" required></label><label>활동 시작<input id="first" type="time" value="18:20" readonly></label><label>활동 종료<input id="last" type="time" value="21:00" readonly></label><button class="primary">일정 확정</button></form></section>
 <section class="panel" id="picker" hidden><label>조회할 활동 월<select id="monthSelect"></select></label></section><section id="schedule" hidden><section class="panel"><div class="between"><h2 id="slotHeading">고정 시간 선택</h2><small id="count"></small></div><p class="muted">1인 1타임 · 선택한 시간에 매주 화요일과 목요일 10분씩 참여해요. 시간을 바꾸려면 내 예약을 먼저 취소해 주세요.</p><div id="times" class="times"></div></section></section>
@@ -98,7 +101,9 @@ function render(){
    for(const member of board.members||[]){
      const row=document.createElement('p');
      row.append(member.name+' · '+(member.dong||'동 미입력')+' '+(member.ho||'호수 미입력')+' · 끝번호 '+member.suffix+' · '+member.status+' ');
-     if(member.status==='승인')row.append(button('강퇴',()=>removeMember(member)));
+     if(member.status==='승인'){
+       row.append(button('임시 비밀번호 발급',()=>resetMemberPassword(member)),' ',button('강퇴',()=>removeMember(member)));
+     }
      memberList.append(row);
    }
    if(!memberList.childElementCount)memberList.textContent='관리할 회원이 없습니다.';
@@ -126,6 +131,19 @@ function render(){
  if(board.admin){const booked=slots.filter(s=>s.taken);el('roster').value=['🏓 테라스 탁구 동호회 특별활동',monthLabel(board.month)+' 탁구 활동 · 매주 화요일·목요일',...booked.map(s=>time(s.starts)+'  '+s.name),booked.length?'총 '+booked.length+'개 시간대':'확정된 예약이 없습니다.'].join('\n')}
 }
 async function rpc(name,args={}){const {data,error}=await api.rpc('rally_'+name,args);if(error)throw error;return data}
+async function resetMemberPassword(member){
+ if(busy)return;
+ if(!confirm(member.name+' 회원(끝번호 '+member.suffix+')의 신분을 직접 확인했나요? 임시 비밀번호를 발급하면 기존 비밀번호는 사용할 수 없습니다.'))return;
+ busy=true;
+ try{
+   if(demo){alert('체험 화면입니다. 실제 관리자 화면에서 발급할 수 있습니다.');return}
+   const {data,error}=await api.functions.invoke('rally-reset-password',{body:{member_id:member.id}});
+   if(error)throw error;
+   if(!data?.temporary_password)throw Error('임시 비밀번호 발급 결과를 확인할 수 없습니다.');
+   alert(member.name+' 회원의 임시 비밀번호: '+data.temporary_password+'\n\n이 화면을 닫으면 다시 표시되지 않습니다. 회원에게 개별 전달하고 로그인 후 즉시 변경해 달라고 안내하세요.');
+   msg('임시 비밀번호를 발급했습니다. 기존 비밀번호는 사용할 수 없습니다.');
+ }catch(error){msg('재설정에 실패했습니다. '+error.message)}finally{busy=false}
+}
 async function removeMember(member){
  if(busy)return;
  const question=member?member.name+' 회원(끝번호 '+member.suffix+')을 강퇴할까요?':'회원 탈퇴를 진행할까요?';
@@ -186,6 +204,8 @@ function syncAuthView(){
  const view=location.hash==='#signup'||location.hash==='#login';
  show('home',!session&&!view);
  show('auth',!session&&view);
+ show('forgotNote',!signup);
+ show('passwordPanel',!!session);
  for(const id of ['nameLabel','dongLabel','hoLabel'])show(id,signup);
  for(const id of ['nick','dong','ho'])el(id).required=signup;
  el('pw').autocomplete=signup?'new-password':'current-password';
@@ -213,6 +233,17 @@ el('login').onsubmit=async e=>{e.preventDefault();el('submit').disabled=true;try
  if(signup&&!res.data.session)throw Error('가입 설정을 확인해야 합니다. 운영자에게 문의해 주세요.');
  msg(signup?'가입 신청을 접수했습니다. 관리자 승인 후 예약할 수 있어요.':'로그인했습니다.');
  }catch(err){msg(err.message)}finally{el('submit').disabled=false}};
+el('passwordChange').onsubmit=async e=>{
+ e.preventDefault();
+ if(el('newPw').value!==el('confirmPw').value){msg('새 비밀번호가 서로 다릅니다.');return}
+ const submit=e.currentTarget.querySelector('button');submit.disabled=true;
+ try{
+   const {error}=await api.auth.updateUser({password:el('newPw').value});
+   if(error)throw error;
+   el('newPw').value=el('confirmPw').value='';
+   msg('비밀번호를 변경했습니다.');
+ }catch(error){msg(error.message)}finally{submit.disabled=false}
+};
 el('out').onclick=async()=>{const {error}=await api.auth.signOut({scope:'local'});msg(error?error.message:'로그아웃했습니다.')};
 el('setup').onsubmit=async e=>{
  e.preventDefault();const month=el('targetMonth').value+'-01',open=el('opening').value;
@@ -231,6 +262,7 @@ async function init(){
  requested='2026-12-01';sampleMonth(requested,'2026-12-07',true);
  demoAdmin=!!window.ADMIN_PREVIEW;
  el('identity').textContent='미리보기';el('role').textContent=demoAdmin?'회원으로 체험':'관리자로 체험';
+ show('passwordPanel',false);
  demoBoard();return}
  if(!cfg.url||!cfg.key)throw Error('config.js에 프로젝트 URL과 공개 키를 모두 입력해 주세요.');
  const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2.49.1');
