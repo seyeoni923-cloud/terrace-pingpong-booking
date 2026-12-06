@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>테라스 탁구 동호회 특별활동 · 탁구 레슨 예약</title>
+<title>테라스 탁구 동호회 특별활동 · 탁구 활동 예약</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f4eb;color:#18372f;font:16px/1.55 "DM Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif}main,nav{width:min(920px,calc(100% - 32px));margin:auto}nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;font-weight:800}.brand{font-size:20px;letter-spacing:-1px}.dot{display:inline-block;width:16px;height:16px;background:#fe7048;border-radius:50%;margin-right:8px}button,input{font:inherit}button{cursor:pointer;color:inherit}button:disabled{cursor:default}.quiet{font-size:13px;background:transparent;border:1px solid #a8b5a6;border-radius:25px;padding:6px 14px}.hero{background:#12483d;color:#fff;padding:clamp(22px,5vw,46px);border-radius:20px;position:relative;overflow:hidden}.hero h1{font-size:clamp(32px,6vw,55px);line-height:1.15;letter-spacing:-.07em;margin:12px 0}.hero p{margin:0;color:#cee4d2}.hero>div:first-child{position:relative;z-index:1}.court{position:absolute;right:-5%;top:17%;width:34%;height:80%;border:3px solid #acd3a2;transform:skewY(-18deg) rotate(-10deg);opacity:.48;background:linear-gradient(to right,transparent 49%,#c3e3b9 49%,#c3e3b9 51%,transparent 51%),linear-gradient(transparent 48%,#c3e3b9 48%,#c3e3b9 50%,transparent 50%)}.court:after{content:"";width:22px;height:22px;position:absolute;left:22%;top:15%;background:#ff9267;border-radius:50%}.meta{font-size:13px;letter-spacing:.06em}.panel{background:#fffefa;border:1px solid #d9dece;border-radius:16px;margin:16px 0;padding:clamp(17px,3vw,28px)}h2{font-size:22px;letter-spacing:-.05em;margin:0 0 12px}p{margin:8px 0}.times{display:grid;gap:8px}.primary{background:#174e40;color:white}.times{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}.times button{border:1px solid #a6beaa;border-radius:10px;background:#f0f6e9;padding:10px}.times b,.times small{display:block}.times button:disabled{color:#657269;background:#f1f1eb;border-color:#dedfd7}.times .mine{background:#184e40;color:#fff}.between{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.muted,small{font-size:13px;color:#576b60}.times small{color:inherit;overflow-wrap:anywhere}.primary{border:0;border-radius:8px;padding:10px 17px;font-weight:bold}form{display:flex;flex-wrap:wrap;align-items:end;gap:10px}label{display:grid;gap:4px;font-size:14px}input,textarea{border:1px solid #9cad9e;border-radius:6px;padding:9px;max-width:100%}textarea{width:100%;height:170px}#notice{position:sticky;bottom:12px;margin:12px auto;color:white;background:#244639;padding:10px 16px;border-radius:10px;width:fit-content;max-width:100%}#notice:empty,[hidden]{display:none!important}footer{text-align:center;padding:15px;font-size:12px;color:#63766a}#clock{font-variant-numeric:tabular-nums}.minor{display:flex;align-items:center;gap:8px}#identity{max-width:45vw;overflow-wrap:anywhere}@media(max-width:520px){.court{right:-17%}.panel{margin:12px 0}.hero p{max-width:78%}.times{grid-template-columns:repeat(2,1fr)}}
 select{font:inherit;padding:8px;border:1px solid #9cad9e;border-radius:6px;background:white;color:inherit}
@@ -15,14 +15,14 @@ select{font:inherit;padding:8px;border:1px solid #9cad9e;border-radius:6px;backg
 .homeActions a:last-child{background:#fff;color:#174e40;border:2px solid #174e40}
 </style>
 <nav><span class="brand"><i class="dot"></i>테라스 탁구 동호회 특별활동</span><span class="minor"><small id="identity"></small><button class="quiet" id="out" hidden>로그아웃</button></span></nav>
-<main><section class="hero"><div><span class="meta">화 / 목 · 18:20–21:00</span><h1>탁구 레슨 예약</h1><p id="clock">시간표를 확인하고 있어요.</p></div><div class="court" aria-hidden="true"></div></section>
+<main><section class="hero"><div><span class="meta">화 / 목 · 18:20–21:00</span><h1>탁구 활동 예약</h1><p id="clock">시간표를 확인하고 있어요.</p></div><div class="court" aria-hidden="true"></div></section>
 <section class="panel" id="demo" hidden><b>체험용 시간표</b><p class="muted">이 화면의 예약은 연습용입니다. 다른 회원에게 공유되지 않으며 새로 열면 초기화됩니다.</p><button class="quiet" id="role">관리자로 체험</button></section>
-<section class="panel" id="home"><p class="homeIntro">테라스 탁구 동호회 특별활동 레슨을 신청하는 곳입니다. 매주 화요일과 목요일, 한 달 동안 같은 시간에 레슨을 받아요. 회원가입 후 관리자 승인을 받으면 예약할 수 있습니다.</p><div class="homeActions"><a href="#signup">회원가입</a><a href="#login">로그인</a></div></section>
+<section class="panel" id="home"><p class="homeIntro">테라스 탁구 동호회 특별활동 시간표를 신청하는 곳입니다. 매주 화요일과 목요일, 한 달 동안 같은 시간에 참여합니다. 회원가입 후 관리자 승인을 받으면 예약할 수 있습니다.</p><div class="homeActions"><a href="#signup">회원가입</a><a href="#login">로그인</a></div></section>
 <section class="panel" id="auth" hidden><h2 id="authTitle">회원 로그인</h2><form id="login"><label id="nameLabel" hidden>가입 후 관리자 승인을 받으면 예약할 수 있어요.<br>회원 시간표에 표시할 이름<input id="nick" maxlength="30" autocomplete="nickname"></label><label id="dongLabel" hidden>사는 동<input id="dong" inputmode="numeric" placeholder="예: 101동" maxlength="5" pattern="[0-9]{1,4}동" title="예: 101동"></label><label id="hoLabel" hidden>사는 호수<input id="ho" inputmode="numeric" placeholder="예: 1203호" maxlength="5" pattern="[0-9]{1,4}호" title="예: 1203호"></label><label>아이디 · 010 뒤 8자리<input type="text" id="phone" required inputmode="numeric" autocomplete="username" pattern="[0-9]{8}" maxlength="8" placeholder="12345678" title="010 뒤의 숫자 8자리를 입력해 주세요."></label><label>비밀번호<input type="password" id="pw" minlength="6" required autocomplete="current-password"></label><button class="primary" id="submit">로그인</button></form><p><button class="quiet" id="backHome" type="button">처음 화면으로</button></p></section>
 <section class="panel" id="approvals" hidden><h2>가입 승인</h2><p>동호회 명단에서 이름, 동·호수와 전화번호를 확인한 뒤 승인해 주세요.</p><div id="applicants"></div><details open><summary>가입한 회원 목록</summary><div id="members"></div></details></section>
-<section class="panel" id="settings" hidden><h2>관리자 · 월간 접수 설정</h2><p>새 달을 등록하면 빈자리 16타임이 생깁니다. 회원은 지정한 날 오전 11시부터 신청할 수 있어요.</p><form id="setup"><label>레슨 연월<input id="targetMonth" type="month" required></label><label>접수 개시일<input id="opening" type="date" required></label><label>레슨 시작<input id="first" type="time" value="18:20" readonly></label><label>레슨 종료<input id="last" type="time" value="21:00" readonly></label><button class="primary">일정 확정</button></form></section>
-<section class="panel" id="picker" hidden><label>조회할 레슨 월<select id="monthSelect"></select></label></section><section id="schedule" hidden><section class="panel"><div class="between"><h2 id="slotHeading">고정 시간 선택</h2><small id="count"></small></div><p class="muted">1인 1타임 · 선택한 시간에 매주 화요일과 목요일 10분씩 레슨을 받아요. 시간을 바꾸려면 내 예약을 먼저 취소해 주세요.</p><div id="times" class="times"></div></section></section>
-<section class="panel" id="admin" hidden><div class="between"><h2>관리자 명단</h2><button id="copy" class="primary">카톡 공지 복사</button></div><p class="muted">선택한 월의 화·목 고정 레슨 명단</p><textarea id="roster" readonly aria-label="카톡 공지 내용"></textarea></section>
+<section class="panel" id="settings" hidden><h2>관리자 · 월간 접수 설정</h2><p>새 달을 등록하면 빈자리 16타임이 생깁니다. 회원은 지정한 날 오전 11시부터 신청할 수 있어요.</p><form id="setup"><label>활동 연월<input id="targetMonth" type="month" required></label><label>접수 개시일<input id="opening" type="date" required></label><label>활동 시작<input id="first" type="time" value="18:20" readonly></label><label>활동 종료<input id="last" type="time" value="21:00" readonly></label><button class="primary">일정 확정</button></form></section>
+<section class="panel" id="picker" hidden><label>조회할 활동 월<select id="monthSelect"></select></label></section><section id="schedule" hidden><section class="panel"><div class="between"><h2 id="slotHeading">고정 시간 선택</h2><small id="count"></small></div><p class="muted">1인 1타임 · 선택한 시간에 매주 화요일과 목요일 10분씩 참여해요. 시간을 바꾸려면 내 예약을 먼저 취소해 주세요.</p><div id="times" class="times"></div></section></section>
+<section class="panel" id="admin" hidden><div class="between"><h2>관리자 명단</h2><button id="copy" class="primary">카톡 공지 복사</button></div><p class="muted">선택한 월의 화·목 고정 활동 명단</p><textarea id="roster" readonly aria-label="카톡 공지 내용"></textarea></section>
 <button class="quiet" id="leave" hidden>회원 탈퇴</button><div id="notice" role="status" aria-live="polite"></div><footer>테라스 탁구 동호회 특별활동 · 모든 시간은 한국시간 기준입니다.</footer></main>
 <script src="config.js"></script><script>
 'use strict';
@@ -45,7 +45,7 @@ function nextMonth(m){
 function sampleMonth(m,open,example=false){
  const last=new Date(nextMonth(m)+'-01T00:00:00Z');
  do{last.setUTCDate(last.getUTCDate()-1)}while(![2,4].includes(last.getUTCDay()));
- if(open>last.toISOString().slice(0,10))throw Error('접수일이 마지막 레슨일보다 늦습니다.');
+ if(open>last.toISOString().slice(0,10))throw Error('접수일이 마지막 활동일보다 늦습니다.');
  const slots=Array.from({length:16},(_,i)=>{
  const minutes=18*60+20+i*10,clock=Math.floor(minutes/60)+':'+String(minutes%60).padStart(2,'0');
  return {starts:last.toISOString().slice(0,10)+'T'+clock+':00+09:00',mine:false,taken:example&&i===2,name:example&&i===2?'김회원':null};
@@ -123,7 +123,7 @@ function render(){
  l.textContent=past?'종료':s.mine?'내 예약 · 취소':s.taken?'마감':early?'오픈 전':hasReservation?'빈자리':'예약 가능';
  if(s.taken && s.name)l.textContent=s.name+' · '+l.textContent;
  b.className=s.mine?'mine':'';b.disabled=busy||past||early||((s.taken||hasReservation)&&!s.mine);b.append(t,l);el('times').append(b)}
- if(board.admin){const booked=slots.filter(s=>s.taken);el('roster').value=['🏓 테라스 탁구 동호회 특별활동',monthLabel(board.month)+' 탁구 레슨 · 매주 화요일·목요일',...booked.map(s=>time(s.starts)+'  '+s.name),booked.length?'총 '+booked.length+'개 시간대':'확정된 예약이 없습니다.'].join('\n')}
+ if(board.admin){const booked=slots.filter(s=>s.taken);el('roster').value=['🏓 테라스 탁구 동호회 특별활동',monthLabel(board.month)+' 탁구 활동 · 매주 화요일·목요일',...booked.map(s=>time(s.starts)+'  '+s.name),booked.length?'총 '+booked.length+'개 시간대':'확정된 예약이 없습니다.'].join('\n')}
 }
 async function rpc(name,args={}){const {data,error}=await api.rpc('rally_'+name,args);if(error)throw error;return data}
 async function removeMember(member){
@@ -190,7 +190,7 @@ function syncAuthView(){
  for(const id of ['nick','dong','ho'])el(id).required=signup;
  el('pw').autocomplete=signup?'new-password':'current-password';
  el('submit').textContent=el('authTitle').textContent=signup?'회원가입':'로그인';
- el('clock').textContent=session?el('clock').textContent:signup?'회원가입 후 관리자 승인을 받으면 예약할 수 있어요.':view?'아이디와 비밀번호로 로그인해 주세요.':'화·목 고정 시간 레슨을 예약해 보세요.';
+ el('clock').textContent=session?el('clock').textContent:signup?'회원가입 후 관리자 승인을 받으면 예약할 수 있어요.':view?'아이디와 비밀번호로 로그인해 주세요.':'화·목 고정 시간 활동을 예약해 보세요.';
 }
 window.addEventListener('hashchange',()=>{syncAuthView();msg('')});
 el('backHome').onclick=()=>{location.hash='';syncAuthView();msg('')};
@@ -216,7 +216,7 @@ el('login').onsubmit=async e=>{e.preventDefault();el('submit').disabled=true;try
 el('out').onclick=async()=>{const {error}=await api.auth.signOut({scope:'local'});msg(error?error.message:'로그아웃했습니다.')};
 el('setup').onsubmit=async e=>{
  e.preventDefault();const month=el('targetMonth').value+'-01',open=el('opening').value;
- if(!confirm(monthLabel(month)+' 레슨을 '+open+' 오전 11시에 열까요?'))return;
+ if(!confirm(monthLabel(month)+' 활동을 '+open+' 오전 11시에 열까요?'))return;
  try{
    if(demo){if(samples.has(month))throw Error('이미 등록된 월입니다.');sampleMonth(month,open)}
    else await rpc('setup',{lesson_month:month,open_day:open});
