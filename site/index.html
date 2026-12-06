@@ -12,6 +12,10 @@ select{font:inherit;padding:8px;border:1px solid #9cad9e;border-radius:6px;backg
 #addressForm input{width:100%;min-height:48px}
 #leave{display:block;width:100%;min-height:48px;border-color:#b9574e;color:#92382f;font-size:16px;font-weight:700}
 #submit{width:100%;min-height:64px;font-size:20px;margin-top:4px}
+#resetRequest{display:grid;gap:12px}
+#resetRequest input{width:100%;min-height:48px}
+#requestResetLink{min-height:44px}
+#forgotNote{margin:0}
 #auth>p #backHome{display:block;width:100%;min-height:48px;font-size:16px}
 .homeIntro{font-size:17px;line-height:1.7;margin:0 0 22px}
 .homeActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -32,14 +36,15 @@ select{font:inherit;padding:8px;border:1px solid #9cad9e;border-radius:6px;backg
 <main><section class="hero"><div><span class="meta">화 / 목 · 18:20–21:00</span><h1>탁구 활동 예약</h1><p id="clock">시간표를 확인하고 있어요.</p></div><div class="court" aria-hidden="true"></div></section>
 <section class="panel" id="demo" hidden><b>체험용 시간표</b><p class="muted">이 화면의 예약은 연습용입니다. 다른 회원에게 공유되지 않으며 새로 열면 초기화됩니다.</p><button class="quiet" id="role">관리자로 체험</button></section>
 <section class="panel" id="home"><p class="homeIntro">테라스 탁구 동호회 특별활동 시간표를 신청하는 곳입니다. 매주 화요일과 목요일, 한 달 동안 같은 시간에 참여합니다. 회원가입 후 관리자 승인을 받으면 예약할 수 있습니다.</p><div class="homeActions"><a href="#signup">회원가입</a><a href="#login">로그인</a></div></section>
-<section class="panel" id="auth" hidden><h2 id="authTitle">회원 로그인</h2><form id="login"><label id="nameLabel" hidden>실명<input id="realName" maxlength="30" autocomplete="name" placeholder="예: 홍길동"></label><label id="dongLabel" hidden>사는 동<input id="dong" inputmode="numeric" placeholder="예: 101동" maxlength="5" pattern="[0-9]{1,4}동" title="예: 101동"></label><label id="hoLabel" hidden>사는 호수<input id="ho" inputmode="numeric" placeholder="예: 1203호" maxlength="5" pattern="[0-9]{1,4}호" title="예: 1203호"></label><label>로그인 아이디 · 본인 휴대전화번호 뒤 8자리<input type="text" id="phone" required inputmode="numeric" autocomplete="username" pattern="[0-9]{8}" maxlength="8" placeholder="12345678" title="본인 휴대전화번호에서 010을 제외한 숫자 8자리를 입력해 주세요."><small>예: 본인 번호가 010-1234-5678이면 12345678을 입력하세요.</small></label><label>비밀번호<input type="password" id="pw" minlength="6" required autocomplete="current-password"></label><button class="primary" id="submit">로그인</button></form><p id="forgotNote" class="muted">비밀번호를 잊으셨나요? 관리자에게 연락해 본인 확인 후 임시 비밀번호를 받으세요.</p><p><button class="quiet" id="backHome" type="button">처음 화면으로</button></p></section>
+<section class="panel" id="auth" hidden><h2 id="authTitle">회원 로그인</h2><form id="login"><label id="nameLabel" hidden>실명<input id="realName" maxlength="30" autocomplete="name" placeholder="예: 홍길동"></label><label id="dongLabel" hidden>사는 동<input id="dong" inputmode="numeric" placeholder="예: 101동" maxlength="5" pattern="[0-9]{1,4}동" title="예: 101동"></label><label id="hoLabel" hidden>사는 호수<input id="ho" inputmode="numeric" placeholder="예: 1203호" maxlength="5" pattern="[0-9]{1,4}호" title="예: 1203호"></label><label>로그인 아이디 · 본인 휴대전화번호 뒤 8자리<input type="text" id="phone" required inputmode="numeric" autocomplete="username" pattern="[0-9]{8}" maxlength="8" placeholder="12345678" title="본인 휴대전화번호에서 010을 제외한 숫자 8자리를 입력해 주세요."><small>예: 본인 번호가 010-1234-5678이면 12345678을 입력하세요.</small></label><label>비밀번호<input type="password" id="pw" minlength="6" required autocomplete="current-password"></label><p id="forgotNote"><button class="quiet" id="requestResetLink" type="button">비밀번호를 잊으셨나요? 임시 비밀번호 요청</button></p><button class="primary" id="submit">로그인</button></form><p><button class="quiet" id="backHome" type="button">처음 화면으로</button></p></section>
+<section class="panel" id="resetRequestPanel" hidden><h2>임시 비밀번호 요청</h2><p class="muted">가입할 때 입력한 실명과 본인 휴대전화번호 뒤 8자리를 적어 주세요. 관리자가 확인 후 새 임시 비밀번호를 개별 전달합니다.</p><form id="resetRequest"><label>실명<input id="requestName" autocomplete="name" maxlength="30" required placeholder="예: 홍길동"></label><label>본인 휴대전화번호 뒤 8자리<input id="requestPhone" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" required placeholder="12345678"></label><button class="primary">관리자에게 요청하기</button></form><p id="requestFeedback" role="status" class="muted"></p><button class="quiet" id="backToLogin" type="button">로그인으로 돌아가기</button></section>
 <div id="memberNav" hidden><button type="button" data-page="schedule">시간표</button><button type="button" data-page="mypage">마이페이지</button><button type="button" data-page="members" hidden>회원 목록</button><button type="button" data-page="operations" hidden>운영 설정</button></div>
 <section class="panel" id="pending" hidden><h2>가입 승인 대기</h2><p>가입 신청이 접수됐습니다. 관리자가 회원 목록에서 승인 버튼을 누르면 예약할 수 있어요.</p></section>
 <section class="panel" id="myPage" hidden><h2>마이페이지</h2><p id="myIdentity"></p><label>월별 활동 예약 조회<select id="myMonthSelect"></select></label><p id="myReservation" role="status"></p><p class="muted">예약을 취소하려면 시간표에서 해당 월을 선택해 내 예약을 눌러 주세요.</p></section>
 <section class="panel" id="passwordPanel" hidden><h2>비밀번호 변경</h2><p class="muted">임시 비밀번호로 로그인했다면 바로 새 비밀번호로 변경해 주세요. 6자 이상 입력하세요.</p><form id="passwordChange"><label>새 비밀번호<input type="password" id="newPw" minlength="6" required autocomplete="new-password"></label><label>새 비밀번호 확인<input type="password" id="confirmPw" minlength="6" required autocomplete="new-password"></label><button class="primary">비밀번호 변경</button></form></section>
 <section class="panel" id="addressPanel" hidden><form id="addressForm"><h2>사는 동·호수 변경</h2><label>사는 동<input id="myDong" inputmode="numeric" placeholder="예: 101동" maxlength="5" pattern="[0-9]{1,4}동" required></label><label>사는 호수<input id="myHo" inputmode="numeric" placeholder="예: 1203호" maxlength="5" pattern="[0-9]{1,4}호" required></label><button class="primary">동·호수 저장</button></form></section>
-<section class="panel" id="accountPanel" hidden><h2>회원 탈퇴</h2><p class="muted">탈퇴하면 계정과 예약 기록이 삭제됩니다. 다시 가입할 때는 관리자 승인이 필요합니다.</p><button class="quiet" id="leave" type="button">회원 탈퇴</button></section>
-<section class="panel" id="membersPage" hidden><h2>회원 목록</h2><p>가입 신청자는 이름·동·호수와 전화번호를 확인한 뒤 <b>승인</b>을 눌러 주세요. 승인 전에는 예약할 수 없습니다.</p><div class="tableWrap"><table class="memberTable"><thead><tr><th>이름</th><th>동</th><th>호수</th><th>전화번호 끝자리</th><th>상태</th><th>관리</th></tr></thead><tbody id="memberRows"></tbody></table></div></section>
+<section class="panel" id="accountPanel" hidden><h2>회원 탈퇴</h2><p id="accountWarning" class="muted">탈퇴하면 계정과 예약 기록이 삭제됩니다. 다시 가입할 때는 관리자 승인이 필요합니다.</p><button class="quiet" id="leave" type="button">회원 탈퇴</button></section>
+<section class="panel" id="membersPage" hidden><div class="between"><h2>임시 비밀번호 요청함 <small id="requestCount"></small></h2><button class="quiet" id="reloadRequests" type="button">요청 새로고침</button></div><p class="muted">요청자의 신분을 직접 확인한 뒤 임시 비밀번호를 발급해 주세요.</p><div id="requestRows"></div><h2>회원 목록</h2><p>가입 신청자는 이름·동·호수와 전화번호를 확인한 뒤 <b>승인</b>을 눌러 주세요. 승인 전에는 예약할 수 없습니다.</p><div class="tableWrap"><table class="memberTable"><thead><tr><th>이름</th><th>동</th><th>호수</th><th>전화번호 끝자리</th><th>상태</th><th>관리</th></tr></thead><tbody id="memberRows"></tbody></table></div></section>
 <section class="panel" id="settings" hidden><h2>관리자 · 월간 접수 설정</h2><p>새 달을 등록하면 빈자리 16타임이 생깁니다. 회원은 지정한 날 오전 11시부터 신청할 수 있어요.</p><form id="setup"><label>활동 연월<input id="targetMonth" type="month" required></label><label>접수 개시일<input id="opening" type="date" required></label><label>활동 시작<input id="first" type="time" value="18:20" readonly></label><label>활동 종료<input id="last" type="time" value="21:00" readonly></label><button class="primary">일정 확정</button></form></section>
 <section class="panel" id="picker" hidden><label>조회할 활동 월<select id="monthSelect"></select></label></section><section id="schedule" hidden><section class="panel"><div class="between"><h2 id="slotHeading">고정 시간 선택</h2><small id="count"></small></div><p class="muted">1인 1타임 · 선택한 시간에 매주 화요일과 목요일 10분씩 참여해요. 시간을 바꾸려면 내 예약을 먼저 취소해 주세요.</p><div id="times" class="times"></div></section></section>
 <section class="panel" id="admin" hidden><div class="between"><h2>관리자 명단</h2><button id="copy" class="primary">카톡 공지 복사</button></div><p class="muted">선택한 월의 화·목 고정 활동 명단</p><textarea id="roster" readonly aria-label="카톡 공지 내용"></textarea></section>
@@ -48,7 +53,7 @@ select{font:inherit;padding:8px;border:1px solid #9cad9e;border-radius:6px;backg
 'use strict';
 const el=id=>document.getElementById(id), show=(id,on)=>el(id).hidden=!on;
 const cfg=window.CLUB_CONFIG||{}, demo=!cfg.url&&!cfg.key;
-let api,session,board,busy=false,signup=false,receipt=0,base=0,previous='',displayVersion=0,activePage='schedule',myMonth=null,myStatus=null,myLoadVersion=0,membershipChecked=false;
+let api,session,board,busy=false,signup=false,receipt=0,base=0,previous='',displayVersion=0,activePage='schedule',myMonth=null,myStatus=null,myLoadVersion=0,membershipChecked=false,resetRequests=[];
 const demoProfile={name:'체험 회원',dong:'101동',ho:'304호'};
 const fmt=(v,options)=>new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',...options}).format(new Date(v));
 const time=v=>fmt(v,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
@@ -58,6 +63,7 @@ const button=(title,fn)=>{const b=document.createElement('button');b.textContent
 let requested=null, demoAdmin=false;
 const demoApplicants=[{id:'demo-member',name:'이회원',phone:'821000000001',dong:'102동',ho:'1203호'}];
 const demoMembers=[{id:'sample-kim',name:'김회원',suffix:'0002',dong:'101동',ho:'304호',status:'승인'}];
+const demoResetRequests=[{id:'sample-kim',name:'김회원',suffix:'0002',dong:'101동',ho:'304호',requested_at:'2026-12-06T15:00:00+09:00'}];
 const samples=new Map();
 const monthLabel=m=>m?Number(m.slice(0,4))+'년 '+Number(m.slice(5,7))+'월':'';
 function nextMonth(m){
@@ -115,6 +121,24 @@ function renderMemberRows(){
  }
  if(!rows.childElementCount){const row=document.createElement('tr'),cell=document.createElement('td');cell.colSpan=6;cell.textContent='가입한 회원이 없습니다.';row.append(cell);rows.append(row)}
 }
+function renderResetRequests(){
+ const list=el('requestRows');list.replaceChildren();
+ el('requestCount').textContent=resetRequests.length?'('+resetRequests.length+'건)':'';
+ for(const request of resetRequests){
+   const row=document.createElement('p');
+   const when=fmt(request.requested_at,{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+   row.append(request.name+' · '+(request.dong||'동 미입력')+' '+(request.ho||'호수 미입력')+' · 끝번호 '+request.suffix+' · '+when+' ',
+     button('임시 비밀번호 발급',()=>resetMemberPassword(request,true)));
+   list.append(row);
+ }
+ if(!resetRequests.length)list.textContent='접수된 요청이 없습니다.';
+}
+async function loadResetRequests(){
+ if(!board?.admin)return;
+ try{resetRequests=demo?demoResetRequests:await rpc('password_requests');renderResetRequests()}
+ catch(error){el('requestRows').textContent='요청함을 불러올 수 없습니다. '+error.message}
+}
+el('reloadRequests').onclick=loadResetRequests;
 function renderPage(){
  const authenticated=demo||!!session,admin=!!board?.admin;
  show('memberNav',authenticated);
@@ -127,7 +151,8 @@ function renderPage(){
  show('myPage',authenticated&&activePage==='mypage');
  show('passwordPanel',!!session&&activePage==='mypage');
  show('addressPanel',authenticated&&activePage==='mypage');
- show('accountPanel',authenticated&&activePage==='mypage'&&!admin&&(!!session||!!board));
+ show('accountPanel',authenticated&&activePage==='mypage'&&(!!session||!!board));
+ el('accountWarning').textContent=admin?'관리자 계정도 탈퇴할 수 있지만 다른 관리자가 최소 한 명은 남아 있어야 합니다. 탈퇴하면 계정과 예약 기록이 삭제됩니다.':'탈퇴하면 계정과 예약 기록이 삭제됩니다. 다시 가입할 때는 관리자 승인이 필요합니다.';
  show('membersPage',admin&&activePage==='members');
  show('picker',!!board&&activePage==='schedule'&&board.months.length>0);
  show('schedule',!!board&&activePage==='schedule'&&board.slots.length>0);
@@ -166,6 +191,7 @@ function fillAddress(){
 for(const b of el('memberNav').querySelectorAll('button'))b.onclick=()=>{
  activePage=b.dataset.page;renderPage();
  if(activePage==='mypage'){fillAddress();if(board)loadMyMonth()}
+ if(activePage==='members')loadResetRequests();
 };
 el('addressForm').onsubmit=async event=>{
  event.preventDefault();
@@ -202,17 +228,21 @@ function render(){
  renderPage();
 }
 async function rpc(name,args={}){const {data,error}=await api.rpc('rally_'+name,args);if(error)throw error;return data}
-async function resetMemberPassword(member){
+async function resetMemberPassword(member,fromRequest=false){
  if(busy)return;
  if(!confirm(member.name+' 회원(끝번호 '+member.suffix+')의 신분을 직접 확인했나요? 임시 비밀번호를 발급하면 기존 비밀번호는 사용할 수 없습니다.'))return;
  busy=true;
  try{
-   if(demo){alert('체험 화면입니다. 실제 관리자 화면에서 발급할 수 있습니다.');return}
+   if(demo){alert('미리보기 화면입니다. 실제 비밀번호는 바뀌지 않습니다.');if(fromRequest){demoResetRequests.splice(demoResetRequests.findIndex(item=>item.id===member.id),1);await loadResetRequests()}return}
    const {data,error}=await api.functions.invoke('rally-reset-password',{body:{member_id:member.id}});
    if(error)throw error;
    if(!data?.temporary_password)throw Error('임시 비밀번호 발급 결과를 확인할 수 없습니다.');
    alert(member.name+' 회원의 임시 비밀번호: '+data.temporary_password+'\n\n이 화면을 닫으면 다시 표시되지 않습니다. 회원에게 개별 전달하고 로그인 후 즉시 변경해 달라고 안내하세요.');
    msg('임시 비밀번호를 발급했습니다. 기존 비밀번호는 사용할 수 없습니다.');
+   if(fromRequest){
+     try{await rpc('complete_password_reset',{target_member:member.id});await loadResetRequests()}
+     catch{msg('임시 비밀번호는 발급됐지만 요청함 정리는 실패했습니다. 다시 발급하지 말고 요청함을 확인해 주세요.')}
+   }
  }catch(error){msg('재설정에 실패했습니다. '+error.message)}finally{busy=false}
 }
 async function removeMember(member){
@@ -274,18 +304,32 @@ function syncAuthView(){
  if(demo)return;
  signup=location.hash==='#signup';
  const view=location.hash==='#signup'||location.hash==='#login';
- show('home',!session&&!view);
+ const forgot=location.hash==='#forgot';
+ show('home',!session&&!view&&!forgot);
  show('auth',!session&&view);
+ show('resetRequestPanel',!session&&forgot);
  show('forgotNote',!signup);
  renderPage();
  for(const id of ['nameLabel','dongLabel','hoLabel'])show(id,signup);
  for(const id of ['realName','dong','ho'])el(id).required=signup;
  el('pw').autocomplete=signup?'new-password':'current-password';
  el('submit').textContent=el('authTitle').textContent=signup?'회원가입':'로그인';
- el('clock').textContent=session?el('clock').textContent:signup?'회원가입 후 관리자 승인을 받으면 예약할 수 있어요.':view?'아이디와 비밀번호로 로그인해 주세요.':'화·목 고정 시간 활동을 예약해 보세요.';
+ el('clock').textContent=session?el('clock').textContent:signup?'회원가입 후 관리자 승인을 받으면 예약할 수 있어요.':forgot?'관리자에게 임시 비밀번호를 요청해 주세요.':view?'아이디와 비밀번호로 로그인해 주세요.':'화·목 고정 시간 활동을 예약해 보세요.';
 }
 window.addEventListener('hashchange',()=>{syncAuthView();msg('')});
 el('backHome').onclick=()=>{location.hash='';syncAuthView();msg('')};
+el('requestResetLink').onclick=()=>{location.hash='#forgot';syncAuthView()};
+el('backToLogin').onclick=()=>{location.hash='#login';syncAuthView()};
+el('resetRequest').onsubmit=async event=>{
+ event.preventDefault();
+ const submit=event.currentTarget.querySelector('button');submit.disabled=true;
+ try{
+   if(!demo)await rpc('request_password_reset',{member_phone:el('requestPhone').value.trim(),member_name:el('requestName').value.trim()});
+   el('requestFeedback').textContent='가입 정보가 확인되면 임시 비밀번호 요청함에 접수됩니다. 관리자에게 별도로 연락해 본인 확인을 받으세요.';
+   el('requestPhone').value='';
+ }catch(error){el('requestFeedback').textContent='요청을 접수하지 못했습니다. 잠시 후 다시 시도해 주세요.'}
+ finally{submit.disabled=false}
+};
 const memberLoginEmail=()=>{
  const digits=el('phone').value.trim();
  if(!/^[0-9]{8}$/.test(digits))throw Error('본인 휴대전화번호에서 010을 제외한 숫자 8자리를 입력해 주세요.');
@@ -339,7 +383,7 @@ async function init(){
  if(!cfg.url||!cfg.key)throw Error('config.js에 프로젝트 URL과 공개 키를 모두 입력해 주세요.');
  const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2.49.1');
  api=createClient(cfg.url,cfg.key);
- api.auth.onAuthStateChange((event,s)=>{session=s;displayVersion++;if(s&&(location.hash==='#signup'||location.hash==='#login'))history.replaceState(null,'',location.pathname+location.search);if(!s){board=null;requested=null;myMonth=null;myStatus=null;activePage='schedule';membershipChecked=false}syncAuthView();show('out',!!s);el('identity').textContent=s?.user?.user_metadata?.name||'';
+ api.auth.onAuthStateChange((event,s)=>{session=s;displayVersion++;if(s&&['#signup','#login','#forgot'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search);if(!s){board=null;requested=null;myMonth=null;myStatus=null;activePage='schedule';membershipChecked=false;resetRequests=[]}syncAuthView();show('out',!!s);el('identity').textContent=s?.user?.user_metadata?.name||'';
  if(!s){el('clock').textContent='로그인 후 시간표를 확인해 주세요.'}
  else setTimeout(()=>refresh().catch(e=>msg(e.message)),0)});
  setInterval(()=>{if(!document.hidden&&!busy)refresh().catch(()=>msg('시간표 연결을 확인 중입니다.'))},10000)
