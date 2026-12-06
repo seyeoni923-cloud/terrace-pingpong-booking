@@ -83,7 +83,9 @@ function renderMemberRows(){
  const rows=el('memberRows');rows.replaceChildren();
  if(!board?.admin)return;
  const applicants=new Map((board.applicants||[]).map(person=>[person.id,person]));
- for(const member of board.members||[]){
+ const everyone=[...(board.members||[])];
+ for(const person of board.applicants||[])if(!everyone.some(member=>member.id===person.id))everyone.push({...person,suffix:person.phone.slice(-4),status:'승인 대기'});
+ for(const member of everyone){
    const row=document.createElement('tr'),person=applicants.get(member.id);
    const cells=[member.name,member.dong||'미입력',member.ho||'미입력',member.suffix,member.status];
    for(const value of cells){const cell=document.createElement('td');cell.textContent=value;row.append(cell)}
