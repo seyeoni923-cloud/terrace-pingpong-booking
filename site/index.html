@@ -17,9 +17,12 @@ select{font:inherit;padding:8px;border:1px solid #9cad9e;border-radius:6px;backg
 .homeActions a{display:grid;place-items:center;text-align:center;min-height:64px;padding:12px 6px;border-radius:10px;text-decoration:none;font-size:19px;font-weight:700}
 .homeActions a:first-child{background:#174e40;color:#fff}
 .homeActions a:last-child{background:#fff;color:#174e40;border:2px solid #174e40}
-#memberNav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
-#memberNav button{border:1px solid #a8b5a6;background:#fffefa;border-radius:10px;padding:10px 14px;font-weight:700}
+#memberNav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:16px 0}
+#memberNav.admin{grid-template-columns:repeat(4,minmax(0,1fr))}
+#memberNav button{border:1px solid #a8b5a6;background:#fffefa;border-radius:10px;padding:10px 4px;font-weight:700;min-width:0;white-space:nowrap}
 #memberNav button.selected{background:#174e40;color:white}
+@media(max-width:380px){#memberNav button{font-size:13px}}
+@media(max-width:330px){#memberNav.admin{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tableWrap{overflow-x:auto}.memberTable{width:100%;border-collapse:collapse;min-width:620px}
 .memberTable th,.memberTable td{text-align:left;padding:10px 8px;border-bottom:1px solid #d9dece;white-space:nowrap}
 .memberTable button{margin:2px}
@@ -112,6 +115,7 @@ function renderMemberRows(){
 function renderPage(){
  const authenticated=demo||!!session,admin=!!board?.admin;
  show('memberNav',authenticated);
+ el('memberNav').classList.toggle('admin',admin);
  for(const b of el('memberNav').querySelectorAll('button')){
    b.hidden=(b.dataset.page==='members'||b.dataset.page==='operations')&&!admin;
    b.classList.toggle('selected',b.dataset.page===activePage);
